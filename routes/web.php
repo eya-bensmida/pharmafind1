@@ -119,6 +119,6 @@ Route::middleware(['auth', 'role:owner'])
     });
 
 // PharmaFind - Assistant IA
-Route::post('/chatbot/send', [ChatbotController::class, 'send'])
+Route::post('/chatbot/send', [\App\Http\Controllers\ChatbotController::class, 'send'])
     ->middleware('throttle:20,1')
     ->name('chatbot.send');
